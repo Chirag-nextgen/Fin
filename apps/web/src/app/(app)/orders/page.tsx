@@ -32,7 +32,7 @@ export default function OrdersPage() {
     queryKey: ['orders', activeAccountId, statusFilter, sideFilter, page],
     queryFn: () =>
       getOrders(
-        activeAccountId,
+        activeAccountId ?? undefined,
         statusFilter !== 'ALL' ? statusFilter : undefined,
         page,
         25

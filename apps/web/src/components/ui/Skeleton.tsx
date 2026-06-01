@@ -3,12 +3,14 @@ import { cn } from '@/lib/utils/cn';
 
 interface SkeletonProps {
   className?: string;
+  style?: React.CSSProperties;
   variant?: 'text' | 'circular' | 'rectangular';
 }
 
-export function Skeleton({ className, variant = 'rectangular' }: SkeletonProps) {
+export function Skeleton({ className, style, variant = 'rectangular' }: SkeletonProps) {
   return (
     <div
+      style={style}
       className={cn(
         'skeleton animate-pulse bg-gray-800',
         variant === 'circular' && 'rounded-full',

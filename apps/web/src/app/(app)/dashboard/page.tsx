@@ -56,7 +56,7 @@ export default function DashboardPage() {
 
   const { data: recentOrdersData, isLoading: ordersLoading } = useQuery({
     queryKey: ['orders', activeAccountId, { page: 1, pageSize: 5 }],
-    queryFn: () => getOrders({ accountId: activeAccountId!, page: 1, pageSize: 5 }),
+    queryFn: () => getOrders(activeAccountId!, undefined, 1, 5),
     enabled: !!activeAccountId,
     staleTime: 15_000,
   });

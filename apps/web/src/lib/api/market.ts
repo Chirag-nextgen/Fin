@@ -39,9 +39,20 @@ export async function searchSymbols(query: string, assetClass?: string): Promise
 // Alias for backward compatibility
 export const searchAssets = searchSymbols;
 
-export async function getMovers(market: string): Promise<{ gainers: any[]; losers: any[] }> {
-  const response = await apiClient.get(`/market-data/movers/${market}`);
-  return response.data.data ?? response.data;
+export async function getMovers(
+  market: string,
+  direction?: 'gainers' | 'losers',
+  limit?: number,
+): Promise<any[]> {
+  const response = await apiClient.get(`/market-data/movers/${market}`, {
+    params: { ...(direction ? { direction } : {}), ...(limit ? { limit } : {}) },
+  });
+  const result = response.data.data ?? response.data;
+  // Handle both array response and { gainers, losers } shape
+  if (Array.isArray(result)) return result;
+  if (direction === 'gainers') return result.gainers ?? [];
+  if (direction === 'losers') return result.losers ?? [];
+  return [...(result.gainers ?? []), ...(result.losers ?? [])];
 }
 
 export async function getNews(symbol: string): Promise<any[]> {

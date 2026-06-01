@@ -57,22 +57,25 @@ export function useWebSocket() {
       const socket = await getSocket(accessToken);
       socketRef.current = socket;
 
-      socket.on('quote_update', (data: { symbol: string; quote: Quote }) => {
+      socket.on('quote_update', ((...args: unknown[]) => {
+        const data = args[0] as { symbol: string; quote: Quote };
         updateQuote(data.symbol, data.quote);
-      });
+      }) as (...args: unknown[]) => void);
 
-      socket.on('order_update', (data: WsOrderUpdate) => {
+      socket.on('order_update', ((...args: unknown[]) => {
+        const data = args[0] as WsOrderUpdate;
         queryClient.invalidateQueries({ queryKey: ['orders'] });
         queryClient.invalidateQueries({ queryKey: ['positions'] });
         if (data.data.status === 'FILLED') {
           queryClient.invalidateQueries({ queryKey: ['accounts'] });
         }
-      });
+      }) as (...args: unknown[]) => void);
 
-      socket.on('portfolio_update', (data: WsPortfolioUpdate) => {
+      socket.on('portfolio_update', ((...args: unknown[]) => {
+        const data = args[0] as WsPortfolioUpdate;
         queryClient.invalidateQueries({ queryKey: ['positions', data.accountId] });
         updateAccount(data.account);
-      });
+      }) as (...args: unknown[]) => void);
 
       socket.on('disconnect', () => {
         reconnectTimer.current = setTimeout(connect, 3000);

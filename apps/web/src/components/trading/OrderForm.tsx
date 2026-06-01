@@ -202,7 +202,7 @@ export function OrderForm({ symbol, assetClass, currentPrice: propPrice }: Order
               type="number"
               min="0"
               step="any"
-              prefix={<span className="text-sm">{symbol$}</span>}
+              inputPrefix={<span className="text-sm">{symbol$}</span>}
               error={errors.notional}
             />
           )}
@@ -217,7 +217,7 @@ export function OrderForm({ symbol, assetClass, currentPrice: propPrice }: Order
             placeholder={currentPrice?.toFixed(2) ?? '0.00'}
             type="number"
             step="any"
-            prefix={<span className="text-sm">{symbol$}</span>}
+            inputPrefix={<span className="text-sm">{symbol$}</span>}
             error={errors.limitPrice}
           />
         )}
@@ -231,7 +231,7 @@ export function OrderForm({ symbol, assetClass, currentPrice: propPrice }: Order
             placeholder="0.00"
             type="number"
             step="any"
-            prefix={<span className="text-sm">{symbol$}</span>}
+            inputPrefix={<span className="text-sm">{symbol$}</span>}
             error={errors.stopPrice}
           />
         )}

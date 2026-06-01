@@ -7,13 +7,13 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   hint?: string;
-  prefix?: React.ReactNode;
+  inputPrefix?: React.ReactNode;
   suffix?: React.ReactNode;
   containerClassName?: string;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, hint, prefix, suffix, containerClassName, className, id, ...props }, ref) => {
+  ({ label, error, hint, inputPrefix, suffix, containerClassName, className, id, ...props }, ref) => {
     const inputId = id || label?.toLowerCase().replace(/\s+/g, '-');
 
     return (
@@ -24,8 +24,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
         <div className="relative flex items-center">
-          {prefix && (
-            <div className="absolute left-3 text-gray-500 flex items-center">{prefix}</div>
+          {inputPrefix && (
+            <div className="absolute left-3 text-gray-500 flex items-center">{inputPrefix}</div>
           )}
           <input
             ref={ref}
@@ -37,7 +37,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               error
                 ? 'border-red-500 focus:border-red-500'
                 : 'border-gray-700 focus:border-emerald-500',
-              prefix && 'pl-9',
+              inputPrefix && 'pl-9',
               suffix && 'pr-9',
               className
             )}

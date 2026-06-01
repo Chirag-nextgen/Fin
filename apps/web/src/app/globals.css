@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans;
+  }
+
+  /* Dark scrollbar - webkit */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #374151 #030712;
+  }
+}
+
+@layer components {
+  /* Sidebar custom scrollbar */
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    @apply bg-gray-800 rounded-full;
+  }
+
+  /* Price flash animations */
+  .flash-green {
+    animation: flashGreen 0.6s ease-out;
+  }
+
+  .flash-red {
+    animation: flashRed 0.6s ease-out;
+  }
+
+  /* Smooth number transitions */
+  .price-value {
+    transition: color 0.2s ease-in-out;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Chart container */
+  .chart-container {
+    @apply relative w-full overflow-hidden rounded-lg;
+  }
+
+  /* Loading skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1f2937 25%,
+      #374151 50%,
+      #1f2937 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    @apply bg-gray-900/80 backdrop-blur-sm border border-gray-800;
+  }
+
+  /* Brand gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #00D4AA 0%, #6366F1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* AI panel gradient header */
+  .ai-gradient {
+    background: linear-gradient(135deg, #00D4AA15 0%, #6366F115 100%);
+    border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+  }
+
+  /* Trade form section */
+  .trade-input {
+    @apply w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2.5 text-gray-100
+           text-sm placeholder-gray-500 focus:outline-none focus:border-emerald-500
+           focus:ring-1 focus:ring-emerald-500 transition-colors;
+  }
+
+  /* Status badge base */
+  .status-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Number display */
+  .num-positive {
+    @apply text-emerald-400;
+  }
+
+  .num-negative {
+    @apply text-red-400;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Tabular numbers */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Text truncate with ellipsis */
+  .text-truncate {
+    @apply overflow-hidden whitespace-nowrap text-ellipsis;
+  }
+}
+
+@keyframes flashGreen {
+  0% {
+    background-color: rgba(0, 212, 170, 0.25);
+    color: #00D4AA;
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+@keyframes flashRed {
+  0% {
+    background-color: rgba(255, 68, 68, 0.25);
+    color: #FF4444;
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* TradingView chart dark theme overrides */
+.tv-lightweight-charts {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* React Hot Toast custom positioning */
+.toast-container {
+  z-index: 9999;
+}
